@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MoodMix | Music Mood Journal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="icon" type="image/png" href="moodmix-logo.png">
+</head>
+<body>
+  <div class="background-glow"></div>
+  <div class="floating-note note-1">♪</div>
+  <div class="floating-note note-2">♫</div>
+  <div class="floating-note note-3">♬</div>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a class="brand" href="#home">
+        <img src="moodmix-logo.png" alt="logo" width="50px">
+        <span>MoodMix</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#home">Home</a>
+        <a href="#journal">Journal</a>
+        <a href="#stats">Statistics</a>
+        <a href="#about">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div class="hero-copy fade-in-up">
+          <p class="eyebrow">Music Journal</p>
+          <h1>Every Song Tells A Story.</h1>
+          <p class="hero-text">Track your moods, favorite songs, and musical memories in one personal journal.</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#journal">Start Journaling</a>
+            <button id="random-memory-btn" class="button button-secondary">🎲 Random Memory</button>
+          </div>
+        </div>
+        <div class="hero-card fade-in-right">
+          <div class="hero-card-top">
+            <span class="label">Today&apos;s Vibe</span>
+            <span class="accent-pill">Live</span>
+          </div>
+          <div class="vibe-panel">
+            <div class="vibe-item">
+              <span>Latest Mood</span>
+              <strong id="vibe-mood">—</strong>
+            </div>
+            <div class="vibe-item">
+              <span>Latest Song</span>
+              <strong id="vibe-song">—</strong>
+            </div>
+            <div class="vibe-item">
+              <span>Latest Artist</span>
+              <strong id="vibe-artist">—</strong>
+            </div>
+            <div class="vibe-item">
+              <span>Entry Date</span>
+              <strong id="vibe-date">—</strong>
+            </div>
+          </div>
+          <div class="timeline-compact">
+            <span class="timeline-title">This Day In Memory</span>
+            <p id="this-day-memory">No past memory found for today yet.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="features container" id="features">
+      <h2 class="section-title">What MoodMix Helps You Capture</h2>
+      <div class="features-grid">
+        <article class="feature-card fade-in-up delay-1">
+          <div class="feature-icon">😊</div>
+          <h3>Mood Tracking</h3>
+          <p>Capture the emotional rhythm of your days with mood-driven journaling.</p>
+        </article>
+        <article class="feature-card fade-in-up delay-2">
+          <div class="feature-icon">🎧</div>
+          <h3>Music Memories</h3>
+          <p>Anchor songs to stories and rediscover your musical moments over time.</p>
+        </article>
+        <article class="feature-card fade-in-up delay-3">
+          <div class="feature-icon">📊</div>
+          <h3>Personal Statistics</h3>
+          <p>Review mood patterns, top artists, and the soundtrack of your life.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="journal container" id="journal">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">Journal Entry</h2>
+          <p>Write the mood, music, and memories that defined your day.</p>
+        </div>
+        <div class="filter-row">
+          <input id="search-input" type="search" placeholder="Search songs, artists, notes..." />
+        </div>
+      </div>
+
+      <div class="journal-grid">
+        <form id="entry-form" class="entry-form glass-card fade-in-up">
+          <div class="form-group">
+            <label for="entry-date">Date</label>
+            <input id="entry-date" type="date" required />
+          </div>
+          <div class="form-group">
+            <label for="entry-mood">Mood</label>
+            <select id="entry-mood" required>
+              <option value="😊 Happy">😊 Happy</option>
+              <option value="😔 Sad">😔 Sad</option>
+              <option value="😌 Calm">😌 Calm</option>
+              <option value="🔥 Energetic">🔥 Energetic</option>
+              <option value="🌧 Nostalgic">🌧 Nostalgic</option>
+              <option value="😎 Confident">😎 Confident</option>
+              <option value="🤔 Reflective">🤔 Reflective</option>
+              <option value="❤️ Loved">❤️ Loved</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="entry-song">Song Title</label>
+            <input id="entry-song" type="text" placeholder="Song title" required />
+          </div>
+          <div class="form-group">
+            <label for="entry-artist">Artist</label>
+            <input id="entry-artist" type="text" placeholder="Artist name" required />
+          </div>
+          <div class="form-group">
+            <label for="entry-note">Personal Note</label>
+            <textarea id="entry-note" rows="4" placeholder="Write your memory..." required></textarea>
+          </div>
+          <button class="button button-primary" type="submit">➕ Save Entry</button>
+        </form>
+
+        <div class="dashboard-panel fade-in-right">
+          <div class="stats-card glass-card">
+            <div class="stats-title">
+              <h3>Mood Statistics</h3>
+              <span>Live insights</span>
+            </div>
+            <div class="stat-grid">
+              <div class="stat-item">
+                <span>Total Entries</span>
+                <strong id="stat-total">0</strong>
+              </div>
+              <div class="stat-item">
+                <span>Most Used Mood</span>
+                <strong id="stat-mood">—</strong>
+              </div>
+              <div class="stat-item">
+                <span>Favorite Songs</span>
+                <strong id="stat-favorites">0</strong>
+              </div>
+              <div class="stat-item">
+                <span>Unique Artists</span>
+                <strong id="stat-artists">0</strong>
+              </div>
+            </div>
+            <div class="stat-item full-width">
+              <span>Longest Mood Streak</span>
+              <strong id="stat-streak">0 days</strong>
+            </div>
+          </div>
+
+          <div class="chart-card glass-card">
+            <div class="stats-title">
+              <h3>Mood Breakdown</h3>
+              <span>Progress of your emotional soundscape</span>
+            </div>
+            <div class="mood-bar" data-mood="😊 Happy">
+              <span>😊 Happy</span>
+              <div class="progress-track"><div class="progress-fill" id="bar-happy"></div></div>
+              <strong id="pct-happy">0%</strong>
+            </div>
+            <div class="mood-bar" data-mood="🌧 Nostalgic">
+              <span>🌧 Nostalgic</span>
+              <div class="progress-track"><div class="progress-fill" id="bar-nostalgic"></div></div>
+              <strong id="pct-nostalgic">0%</strong>
+            </div>
+            <div class="mood-bar" data-mood="🔥 Energetic">
+              <span>🔥 Energetic</span>
+              <div class="progress-track"><div class="progress-fill" id="bar-energetic"></div></div>
+              <strong id="pct-energetic">0%</strong>
+            </div>
+            <div class="mood-bar" data-mood="😌 Calm">
+              <span>😌 Calm</span>
+              <div class="progress-track"><div class="progress-fill" id="bar-calm"></div></div>
+              <strong id="pct-calm">0%</strong>
+            </div>
+          </div>
+
+          <div class="achievement-card glass-card">
+            <div class="stats-title">
+              <h3>Mood Achievements</h3>
+              <span>Milestones in your music mood journey</span>
+            </div>
+            <div class="badges" id="achievements-list">
+              <span class="badge">First Entry</span>
+              <span class="badge">10 Entries Logged</span>
+              <span class="badge">50 Entries Logged</span>
+              <span class="badge">100 Entries Logged</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="filter-bar glass-card fade-in-up">
+        <button class="filter-button active" data-filter="all">All Entries</button>
+        <button class="filter-button" data-filter="😊 Happy">Happy</button>
+        <button class="filter-button" data-filter="😔 Sad">Sad</button>
+        <button class="filter-button" data-filter="😌 Calm">Calm</button>
+        <button class="filter-button" data-filter="🔥 Energetic">Energetic</button>
+        <button class="filter-button" data-filter="🌧 Nostalgic">Nostalgic</button>
+        <button class="filter-button" data-filter="favorites">Favorites</button>
+      </div>
+
+      <div class="entries-grid" id="entries-container"></div>
+    </section>
+
+    <section class="timeline-section container" id="timeline">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">Memory Timeline</h2>
+          <p>Browse your journal entries in a chronological flow.</p>
+        </div>
+      </div>
+      <div class="timeline-list" id="timeline-list"></div>
+    </section>
+
+    <section class="insights container" id="insights">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">Music Insights</h2>
+          <p>Automatic reflections on your listening habits and moods.</p>
+        </div>
+      </div>
+      <div class="insight-grid">
+        <article class="insight-card glass-card fade-in-up delay-1">
+          <h3>Listen Patterns</h3>
+          <p id="insight-pattern">Start journal notes to unlock your mood patterns.</p>
+        </article>
+        <article class="insight-card glass-card fade-in-up delay-2">
+          <h3>Artist Spotlight</h3>
+          <p id="insight-artist">Add more songs to reveal your favorites.</p>
+        </article>
+        <article class="insight-card glass-card fade-in-up delay-3">
+          <h3>Monthly Mood</h3>
+          <p id="insight-month">Your monthly rhythm will appear here soon.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="about container" id="about">
+      <div class="about-inner glass-card fade-in-up">
+        <div>
+          <h2 class="section-title">About MoodMix</h2>
+          <p>MoodMix is a personal music journal that helps users connect emotions, memories, and songs through a simple and beautiful digital experience.</p>
+        </div>
+        <div class="about-highlights">
+          <div class="about-item">
+            <h3>Personal Connection</h3>
+            <p>Keep your soundtrack and your story together in one soothing place.</p>
+          </div>
+          <div class="about-item">
+            <h3>Beautiful Interface</h3>
+            <p>A calm, modern layout with glowing effects and ambient motion.</p>
+          </div>
+          <div class="about-item">
+            <h3>Effortless Journaling</h3>
+            <p>Add entries quickly then revisit memories with ease.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p>Life has a soundtrack.</p>
+      <p>© <span id="current-year"></span> MoodMix</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
